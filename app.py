@@ -1,18 +1,21 @@
 import streamlit as st
 import yfinance as yf
+import matplotlib.pyplot as plt
 
-st.title("Mi primer app en línea")
+st.title("📈 Mi Primera App de Datos Financieros")
 
-ticker = st.text_input("Ingrese el símbolo del ticker", value="AAPL")
+ticker = st.text_input("Ingresa el símbolo de una acción (ejemplo: AAPL, MSFT, TSLA):", "AAPL")
 
 if ticker:
     data = yf.download(ticker, period="1y")
     st.write(f"Datos de {ticker}:")
     st.dataframe(data.tail())
 
-    st.subheader(f"Precio de cierre de {ticker} en el último año")
-    st.line_chart(data["Close"])  # <- sin matplotlib
-
-
-  
+    fig, ax = plt.subplots()
+    ax.plot(data.index, data["Close"], label="Cierre", color="blue")
+    ax.set_title(f"Precio de cierre de {ticker} - Último año")
+    ax.set_xlabel("Fecha")
+    ax.set_ylabel("Precio (USD)")
+    ax.legend()
+    st.pyplot(fig)
 
